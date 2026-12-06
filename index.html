@@ -4,11 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Casa comigo, Myrella?</title>
+<title>Casa comigo, Myrella? ❤️</title>
 
 <style>
 body {
-    background: white;
+    background: #fff0f5;
     font-family: Arial, sans-serif;
     display: flex;
     flex-direction: column;
@@ -22,6 +22,15 @@ body {
 h1 {
     text-align: center;
     font-size: 30px;
+    padding: 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.botoes {
+    display: flex;
+    gap: 20px;
+    z-index: 3;
 }
 
 button {
@@ -31,6 +40,7 @@ button {
     border-radius: 10px;
     color: white;
     cursor: pointer;
+    touch-action: none;
 }
 
 #sim {
@@ -39,38 +49,67 @@ button {
 
 #nao {
     background: #dc3545;
-    position: absolute;
-    touch-action: none;
+    z-index: 4;
 }
 
-.botoes {
-    display: flex;
-    gap: 20px;
-    padding-right: 100px;
+.coracao {
+    position: fixed;
+    pointer-events: none;
+    opacity: 0.35;
+    z-index: 0;
+    animation: flutuar infinite alternate ease-in-out;
+}
+
+@keyframes flutuar {
+    from {
+        transform: translateY(20px) rotate(-15deg);
+    }
+    to {
+        transform: translateY(-30px) rotate(15deg);
+    }
 }
 </style>
 </head>
 
 <body>
 
-<h1 id="pergunta">Casa comigo, Myrella?</h1>
+<h1 id="pergunta">Casa comigo, Myrella? ❤️</h1>
 
-<div class="botoes">
+<div class="botoes" id="botoes">
     <button id="sim" onclick="aceitou()">Sim</button>
     <button id="nao">Não</button>
 </div>
 
 <script>
-const nao = document.getElementById("nao");
 
+const nao = document.getElementById("nao");
+const sim = document.getElementById("sim");
+
+// Faz o botão NÃO fugir
 function fugir(evento) {
     evento.preventDefault();
 
-    const x = Math.random() *
-        (window.innerWidth - nao.offsetWidth);
+    let x, y;
+    const largura = nao.offsetWidth;
+    const altura = nao.offsetHeight;
+    const posicaoSim = sim.getBoundingClientRect();
 
-    const y = Math.random() *
-        (window.innerHeight - nao.offsetHeight);
+    for (let i = 0; i < 100; i++) {
+        x = 10 + Math.random() *
+            Math.max(0, window.innerWidth - largura - 20);
+
+        y = 10 + Math.random() *
+            Math.max(0, window.innerHeight - altura - 20);
+
+        if (
+            x + largura < posicaoSim.left ||
+            x > posicaoSim.right ||
+            y + altura < posicaoSim.top ||
+            y > posicaoSim.bottom
+        ) {
+            break;
+        }
+    }
 
     nao.style.position = "fixed";
     nao.style.left = x + "px";
@@ -78,17 +117,48 @@ function fugir(evento) {
 }
 
 nao.addEventListener("mouseenter", fugir);
-nao.addEventListener("touchstart", fugir);
+nao.addEventListener("touchstart", fugir, { passive: false });
 nao.addEventListener("click", fugir);
 
+// Quando ela clicar em SIM
 function aceitou() {
     document.getElementById("pergunta").innerHTML =
         "Eu te amo, Myrella! ❤️💍";
 
-    document.querySelector(".botoes").style.display = "none";
+    document.getElementById("botoes").style.display = "none";
+
+    for (let i = 0; i < 65; i++) {
+        criarCoracao();
+    }
 }
 
-nao.style.marginLeft = "100px";
+// Cria os corações animados
+function criarCoracao() {
+    const coracao = document.createElement("div");
+
+    coracao.className = "coracao";
+    coracao.innerHTML = "♥";
+
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.top = Math.random() * 100 + "vh";
+
+    coracao.style.fontSize =
+        (15 + Math.random() * 35) + "px";
+
+    coracao.style.color =
+        Math.random() > 0.5 ? "#ff69b4" : "#ff1744";
+
+    coracao.style.animationDuration =
+        (2 + Math.random() * 3) + "s";
+
+    document.body.appendChild(coracao);
+}
+
+// Corações no fundo desde o início
+for (let i = 0; i < 35; i++) {
+    criarCoracao();
+}
+
 </script>
 
 </body>
