@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa comigo, Myrella?</title>
+
+<style>
+body {
+    background: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100dvh;
+    margin: 0;
+    overflow: hidden;
+}
+
+h1 {
+    text-align: center;
+    font-size: 30px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+#sim {
+    background: #28a745;
+}
+
+#nao {
+    background: #dc3545;
+    position: absolute;
+    touch-action: none;
+}
+
+.botoes {
+    display: flex;
+    gap: 20px;
+    padding-right: 100px;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="pergunta">Casa comigo, Myrella?</h1>
+
+<div class="botoes">
+    <button id="sim" onclick="aceitou()">Sim</button>
+    <button id="nao">Não</button>
+</div>
+
+<script>
+const nao = document.getElementById("nao");
+
+function fugir(evento) {
+    evento.preventDefault();
+
+    const x = Math.random() *
+        (window.innerWidth - nao.offsetWidth);
+
+    const y = Math.random() *
+        (window.innerHeight - nao.offsetHeight);
+
+    nao.style.position = "fixed";
+    nao.style.left = x + "px";
+    nao.style.top = y + "px";
+}
+
+nao.addEventListener("mouseenter", fugir);
+nao.addEventListener("touchstart", fugir);
+nao.addEventListener("click", fugir);
+
+function aceitou() {
+    document.getElementById("pergunta").innerHTML =
+        "Eu te amo, Myrella! ❤️💍";
+
+    document.querySelector(".botoes").style.display = "none";
+}
+
+nao.style.marginLeft = "100px";
+</script>
+
+</body>
+</html>
